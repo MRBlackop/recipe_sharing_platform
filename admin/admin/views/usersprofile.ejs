@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fff6ee;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: linear-gradient(to right, #ffddb8, #ffc184);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 85px;
+            box-shadow: 0 2px 8px rgba(255, 140, 0, 0.25);
+        }
+
+        .logo {
+            color: #9a4200;
+            font-size: 30px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .navcontent {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navbar a {
+            color: #7a3300;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .navbar a:hover {
+            background-color: #ffb76b;
+        }
+
+        .logoutbutton {
+            background-color: #ff9f43;
+            border: none;
+            color: #5a2500;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        h2 {
+            margin-top: 25px;
+            color: #9a4200;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 900;
+            font-size: 34px;
+            text-align: center;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(255, 165, 0, 0.15);
+        }
+
+        .profile-info {
+            color: #5c3a20;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .profile-info p {
+            margin: 8px 0;
+        }
+
+        .profile-info strong {
+            color: #9a4200;
+        }
+
+        /* RECIPE BOX */
+        .recipe-box {
+            margin-top: 30px;
+            background: linear-gradient(to bottom, #fff4ea, #ffe2c7);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.18);
+        }
+
+        .recipe-box ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        .recipe-item {
+            background: #ffffff;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(255, 165, 0, 0.2);
+        }
+
+        .recipe-item a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #7a3300;
+            font-size: 18px;
+        }
+
+        .recipe-item img {
+            margin-top: 10px;
+            width: 200px;
+            border-radius: 8px;
+        }
+
+        /* ACTION BUTTONS */
+        .action-buttons {
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .block-btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .block {
+            background-color: #d9822b;
+            color: #fff;
+        }
+
+        .unblock {
+            background-color: #ffb76b;
+            color: #5a2500;
+            display: none;
+        }
+
+        #blockToggle {
+            display: none;
+        }
+
+        #blockToggle:checked ~ .action-buttons .block {
+            display: none;
+        }
+
+        #blockToggle:checked ~ .action-buttons .unblock {
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+
+            .recipe-item img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">RECIPEbox</div>
+        <div class="navcontent">
+            <a href="/home/homepage">Home</a>
+            <a href="/home/viewusers">View Users</a>
+            <a href="/home/mostViewed">Most Viewed Recipes</a>
+            <form action="/logout" method="POST" style="display:inline;">
+                <button class="logoutbutton">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <h2>User Profile</h2>
+
+    <input type="checkbox" id="blockToggle">
+
+    <div class="container">
+
+     
+
+        <!-- RECIPES -->
+        <div class="recipe-box">
+            <p><i>Recipes List:</i></p>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #d9822b; color: #fff;">
+                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Recipe Name</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Image</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (recipe && recipe.length > 0) { %>
+                        <% recipe.forEach(function(recipes){ %>
+                            <tr style="border: 1px solid #ddd;">
+                                <td style="padding: 12px;">
+                                    <a href="/viewrecipe/<%= recipes._id %>" style="text-decoration: none; color: #7a3300; font-weight: bold;">
+                                        <%= recipes.title %>
+                                    </a>
+                                </td>
+                                <td style="padding: 12px;">
+                                    <img src="<%= recipes.image %>" alt="Recipe Image" style="width: 150px; border-radius: 8px;">
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="2" style="padding: 12px; text-align: center;">No recipes found.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- BLOCK / UNBLOCK -->
+    <div class="action-buttons">
+        <label for="blockToggle" class="block-btn block">Block User</label>
+        <label for="blockToggle" class="block-btn unblock">Unblock User</label>
+    </div>
+
+</body>
+</html>
